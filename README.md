@@ -1,6 +1,6 @@
 # Take-Home Assignment – C++14 (Controller + Unity)
 ## 1. Threads
- - The programm uses """2 Threads""":
+ - The programm uses **2 Threads**:
 	1. `TherapySession` - reads data from the FakeControllerSdk, calculates force, and sends it to the controller.
 	2. `UnitySession` - updates Unity via FakeUnityClient based on the latest `UnityState`
  - Threads run in parallel using `std::thread`.
@@ -30,7 +30,7 @@
 ## 3. Handling No-Sample / Time Gaps
  - if `tryReadSample` returns false (no new samples). the loop does a short `sleep_for(1ms)` and retries.
  - If the time gap between samples (`dt = sample.time - prevTime`) exceeds 0.1s:
-    - Send """force""" = 0 (safe action)
+    - Send **force** = 0 (safe action)
     - This prevents sudden commands and ensures safety for the controller.
 
 ```
@@ -81,7 +81,7 @@ void TherapySession::run()
 F = -k * position - b * velocity
 ```
 
- - The force """is clamped to""" `maxAbsForce`
+ - The force **is clamped to** `maxAbsForce`
  - This ensures safe commands to the controller and prevents overload.
 
  ```
